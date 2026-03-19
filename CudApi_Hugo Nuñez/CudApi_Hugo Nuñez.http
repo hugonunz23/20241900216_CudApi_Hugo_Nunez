@@ -1,0 +1,6 @@
+@CudApi_Hugo_Nuñez_HostAddress = http://localhost:5238
+
+GET {{CudApi_Hugo_Nuñez_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

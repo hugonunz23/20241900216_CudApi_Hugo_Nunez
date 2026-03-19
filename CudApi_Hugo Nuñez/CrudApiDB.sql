@@ -1,0 +1,29 @@
+USE master
+GO
+
+ALTER DATABASE CrudApiDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE
+GO
+
+DROP DATABASE CrudApiDB
+GO
+
+CREATE DATABASE CrudApiDB
+GO
+
+USE CrudApiDB
+GO
+
+CREATE TABLE Categorias (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Nombre NVARCHAR(100) NOT NULL,
+    Activo BIT NOT NULL
+);
+
+CREATE TABLE Elementos (
+    Id INT PRIMARY KEY IDENTITY(1,1),
+    Nombre NVARCHAR(100) NOT NULL,
+    Descripcion NVARCHAR(255),
+    CategoriaId INT,
+    Activo BIT NOT NULL,
+    FOREIGN KEY (CategoriaId) REFERENCES Categorias(Id)
+);
